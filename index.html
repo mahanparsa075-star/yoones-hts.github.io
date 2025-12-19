@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yoones HTS | راه‌های ارتباطی</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* تنظیمات کلی صفحه */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(45deg, #0f0c29, #302b63, #24243e);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #fff;
+            position: relative;
+        }
+
+        /* اشکال متحرک در پس‌زمینه برای زیبایی بیشتر */
+        .background-shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            opacity: 0.6;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            background: #833ab4;
+            top: -50px;
+            left: -50px;
+        }
+
+        .shape-2 {
+            width: 350px;
+            height: 350px;
+            background: #0088cc;
+            bottom: -50px;
+            right: -50px;
+            animation-delay: 3s;
+        }
+
+        /* کارت اصلی شیشه‌ای */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 40px 30px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            z-index: 1;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: slideUp 0.8s forwards ease-out;
+        }
+
+        /* آواتار پروفایل با لوگوی شما */
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            margin: 0 auto 20px;
+            overflow: hidden; /* برای گرد کردن تصویر داخل */
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s, border-color 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #fff; /* پس زمینه سفید برای لوگو */
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* تصویر رو کامل پر میکنه */
+        }
+
+        .avatar:hover {
+            transform: scale(1.05);
+            border-color: #fff;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            font-weight: 700;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        p.subtitle {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+        }
+
+        /* استایل دکمه‌ها */
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            color: #fff;
+            padding: 15px 25px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .social-link i {
+            font-size: 1.5rem;
+        }
+
+        .social-link span {
+            flex-grow: 1;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* رنگ‌بندی اختصاصی */
+        .telegram {
+            background: linear-gradient(90deg, rgba(0, 136, 204, 0.2), rgba(0, 136, 204, 0.4));
+            box-shadow: 0 4px 15px rgba(0, 136, 204, 0.2);
+        }
+        
+        .telegram:hover {
+            background: #0088cc;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 136, 204, 0.5);
+        }
+
+        .instagram {
+            background: linear-gradient(90deg, rgba(131, 58, 180, 0.2), rgba(253, 29, 29, 0.2), rgba(252, 176, 69, 0.2));
+            box-shadow: 0 4px 15px rgba(193, 53, 132, 0.2);
+        }
+
+        .instagram:hover {
+            background: linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(193, 53, 132, 0.5);
+        }
+
+        /* کپی رایت */
+        .footer {
+            margin-top: 30px;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* انیمیشن‌ها */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ریسپانسیو */
+        @media (max-width: 480px) {
+            .card {
+                width: 95%;
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-shape shape-1"></div>
+    <div class="background-shape shape-2"></div>
+
+    <div class="card">
+        <div class="avatar">
+            <img src="image_0.png" alt="Yoones HTS Logo">
+        </div>
+
+        <h1>Yoones HTS</h1>
+        <p class="subtitle">به دنیای من خوش آمدید</p>
+
+        <a href="https://t.me/yoones_hts_pv" target="_blank" class="social-link telegram">
+            <i class="fab fa-telegram-plane"></i>
+            <span>ارتباط در تلگرام</span>
+            <i class="fas fa-chevron-left" style="font-size: 0.8rem; opacity: 0.7;"></i>
+        </a>
+
+        <a href="https://instagram.com/yoones.hts.official" target="_blank" class="social-link instagram">
+            <i class="fab fa-instagram"></i>
+            <span>اینستاگرام رسمی</span>
+            <i class="fas fa-chevron-left" style="font-size: 0.8rem; opacity: 0.7;"></i>
+        </a>
+
+        <div class="footer">
+            &copy; 2024 Yoones HTS Official
+        </div>
+    </div>
+
+</body>
+</html>
