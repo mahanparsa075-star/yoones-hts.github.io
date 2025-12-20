@@ -2,12 +2,13 @@
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Yoones HTS | راه‌های ارتباطی</title>
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
+        /* --- تنظیمات پایه --- */
         * {
             margin: 0;
             padding: 0;
@@ -18,62 +19,72 @@
 
         body {
             background: linear-gradient(45deg, #0f0c29, #302b63, #24243e);
-            min-height: 100vh; /* تغییر مهم: بجای ارتفاع ثابت، حداقل ارتفاع */
+            min-height: 100vh;
             display: flex;
             justify-content: center;
-            align-items: center; /* مرکز چین عمودی */
+            align-items: center;
             position: relative;
-            overflow-x: hidden; /* فقط اسکرول افقی بسته شود */
-            padding: 80px 15px 100px 15px; /* فضای خالی بالا و پایین برای موبایل */
+            overflow-x: hidden;
+            padding-top: 100px; 
+            padding-bottom: 100px;
         }
 
-        /* --- نوار متحرک بالا --- */
+        /* --- نوار متحرک بالا (بدون وقفه) --- */
         .top-marquee-bar {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
-            height: 45px;
-            background: rgba(15, 12, 41, 0.85); /* کمی تیره‌تر برای خوانایی */
+            height: auto;
+            min-height: 45px;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: 5px;
+            background: rgba(10, 10, 20, 0.9);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            z-index: 9999;
             display: flex;
             align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            overflow: hidden;
         }
 
-        .scrolling-text-container {
-            width: 100%;
-            overflow: hidden;
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: scroll-infinite 30s linear infinite; /* سرعت ملایم‌تر */
+        }
+
+        .marquee-content {
+            display: flex;
+            align-items: center;
+            padding-left: 50px;
             white-space: nowrap;
         }
 
-        .scrolling-text {
-            display: inline-block;
-            padding-left: 100%;
-            animation: scroll-left 18s linear infinite;
-            font-size: 0.85rem;
-            color: #fff;
+        .marquee-text {
+            font-size: 0.9rem;
+            color: #ffffff;
+            font-weight: 500;
         }
 
-        .scrolling-text i {
-            margin-left: 8px;
+        .marquee-text i {
+            margin-left: 10px;
             color: #0088cc;
+            vertical-align: middle;
         }
 
-        @keyframes scroll-left {
+        @keyframes scroll-infinite {
             0% { transform: translateX(0); }
-            100% { transform: translateX(-100%); }
+            100% { transform: translateX(50%); }
         }
 
-        /* --- پس‌زمینه --- */
+        /* --- پس‌زمینه و اشکال --- */
         .background-shape {
-            position: fixed; /* تغییر به fixed تا با اسکرول تکان نخورند */
+            position: fixed;
             border-radius: 50%;
             filter: blur(90px);
-            z-index: -1;
+            z-index: -2; /* عقب‌تر رفتن برای دیده شدن ویژوالایزر */
             opacity: 0.5;
         }
 
@@ -81,7 +92,7 @@
             width: 250px;
             height: 250px;
             background: #833ab4;
-            top: 10%;
+            top: 15%;
             left: -50px;
             animation: float 7s infinite ease-in-out;
         }
@@ -103,13 +114,14 @@
             border: 1px solid rgba(255, 255, 255, 0.15);
             border-radius: 24px;
             padding: 35px 25px;
-            width: 100%;
+            width: 90%;
             max-width: 380px;
             text-align: center;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-            z-index: 1;
+            z-index: 10; /* بالاتر از ویژوالایزر */
             animation: slideUp 0.8s forwards ease-out;
-            margin: auto; /* برای وسط قرار گرفتن */
+            margin: 20px auto;
+            position: relative;
         }
 
         .avatar {
@@ -121,29 +133,13 @@
             overflow: hidden;
             box-shadow: 0 0 25px rgba(255, 255, 255, 0.1);
             background-color: #fff;
-            position: relative;
         }
 
-        .avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
+        h1 { font-size: 1.6rem; margin-bottom: 5px; color: #fff; font-weight: 800; }
+        p.subtitle { color: rgba(255, 255, 255, 0.75); font-size: 0.9rem; margin-bottom: 25px; }
 
-        h1 {
-            font-size: 1.6rem;
-            margin-bottom: 5px;
-            color: #fff;
-            font-weight: 800;
-        }
-
-        p.subtitle {
-            color: rgba(255, 255, 255, 0.75);
-            font-size: 0.9rem;
-            margin-bottom: 25px;
-        }
-
-        /* --- دکمه‌ها --- */
+        /* --- دکمه‌های اجتماعی --- */
         .social-link {
             display: flex;
             align-items: center;
@@ -155,125 +151,106 @@
             margin-bottom: 12px;
             font-size: 1rem;
             transition: transform 0.2s;
-            position: relative;
             border: 1px solid rgba(255,255,255,0.08);
         }
-
-        .social-link:active {
-            transform: scale(0.98);
-        }
-
+        .social-link:active { transform: scale(0.98); }
         .social-link i { font-size: 1.4rem; width: 30px; text-align: center; }
         .social-link span { flex-grow: 1; text-align: center; font-weight: 600; }
-
-        .telegram {
-            background: linear-gradient(90deg, rgba(0, 136, 204, 0.25), rgba(0, 136, 204, 0.45));
-        }
-        
-        .instagram {
-            background: linear-gradient(90deg, rgba(131, 58, 180, 0.25), rgba(253, 29, 29, 0.25), rgba(252, 176, 69, 0.25));
-        }
-
-        .footer {
-            margin-top: 25px;
-            font-size: 0.75rem;
-            color: rgba(255, 255, 255, 0.35);
-        }
+        .telegram { background: linear-gradient(90deg, rgba(0, 136, 204, 0.25), rgba(0, 136, 204, 0.45)); }
+        .instagram { background: linear-gradient(90deg, rgba(131, 58, 180, 0.25), rgba(253, 29, 29, 0.25), rgba(252, 176, 69, 0.25)); }
+        .footer { margin-top: 25px; font-size: 0.75rem; color: rgba(255, 255, 255, 0.35); }
 
         /* --- دکمه موزیک --- */
         .music-btn {
             position: fixed;
-            bottom: 20px;
+            bottom: 25px;
             left: 50%;
-            transform: translateX(-50%); /* وسط چین در موبایل */
+            transform: translateX(-50%);
             width: auto;
-            min-width: 140px;
-            height: 45px;
+            min-width: 150px;
+            height: 48px;
             padding: 0 20px;
-            background: rgba(20, 20, 40, 0.8);
+            background: rgba(15, 15, 30, 0.95);
             backdrop-filter: blur(15px);
             -webkit-backdrop-filter: blur(15px);
             border-radius: 50px;
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             cursor: pointer;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
             z-index: 100;
         }
+        .music-btn i { font-size: 1rem; color: #4ade80; }
+        .music-text { font-size: 0.9rem; color: #fff; font-weight: 500; }
 
-        .music-btn i { font-size: 1rem; color: #4ade80; /* سبز برای آیکون */ }
-        .music-text { font-size: 0.85rem; color: #fff; font-weight: 500; }
-
-        /* --- مدیا کوئری برای موبایل --- */
-        @media (max-width: 480px) {
-            body {
-                /* اجازه اسکرول در موبایل‌های کوچک */
-                display: block; 
-                padding-top: 80px; 
-            }
-            
-            .card {
-                width: 92%; /* فاصله از طرفین */
-                margin: 0 auto;
-                padding: 30px 20px;
-            }
-
-            .background-shape {
-                opacity: 0.4; /* کمرنگ‌تر در موبایل برای خوانایی */
-            }
+        /* --- رقص نور (Visualizer) --- */
+        #visualizer-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 120px; /* حداکثر ارتفاع میله‌ها */
+            display: flex;
+            justify-content: center;
+            align-items: flex-end; /* رشد از پایین به بالا */
+            gap: 5px; /* فاصله بین میله‌ها */
+            z-index: 5; /* پشت دکمه موزیک اما جلوی پس زمینه */
+            pointer-events: none; /* کلیک‌ها را مسدود نکند */
+            padding: 0 10px;
+            filter: drop-shadow(0 0 10px rgba(0, 136, 204, 0.6));
         }
 
-        /* انیمیشن‌ها */
+        .viz-bar {
+            width: 8px; /* عرض میله‌ها */
+            background: linear-gradient(to top, #0088cc, #833ab4); /* رنگ گرادینت */
+            border-radius: 5px 5px 0 0;
+            height: 4px; /* ارتفاع اولیه */
+            opacity: 0.8;
+            transition: height 0.08s ease-out; /* حرکت نرم */
+        }
+
+        /* مدیا کوئری و انیمیشن‌ها */
+        @media (max-width: 480px) {
+            .marquee-track { animation-duration: 20s; }
+            .viz-bar { width: 6px; gap: 3px; } /* باریک‌تر شدن در موبایل */
+        }
         @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
         @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes scroll-left { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
-
     </style>
 </head>
-<body onclick="startMusicOnce()">
+<body onclick="tryStartAudio()">
 
     <div class="top-marquee-bar">
-        <div class="scrolling-text-container">
-            <div class="scrolling-text">
-                <i class="fas fa-bullhorn"></i>
-                به سایت رسمی یونس HTS خوش آمدید. در اینجا شما به لینک های ارتباطی من دسترسی پیدا می کنید.
-            </div>
+        <div class="marquee-track">
+            <div class="marquee-content"><span class="marquee-text"><i class="fas fa-bullhorn"></i>به سایت رسمی یونس HTS خوش آمدید. در اینجا شما به لینک های ارتباطی من دسترسی پیدا می کنید.</span></div>
+            <div class="marquee-content"><span class="marquee-text"><i class="fas fa-bullhorn"></i>به سایت رسمی یونس HTS خوش آمدید. در اینجا شما به لینک های ارتباطی من دسترسی پیدا می کنید.</span></div>
+            <div class="marquee-content"><span class="marquee-text"><i class="fas fa-bullhorn"></i>به سایت رسمی یونس HTS خوش آمدید. در اینجا شما به لینک های ارتباطی من دسترسی پیدا می کنید.</span></div>
         </div>
     </div>
 
     <div class="background-shape shape-1"></div>
     <div class="background-shape shape-2"></div>
 
-    <audio id="bgMusic" loop>
+    <div id="visualizer-container"></div>
+
+    <audio id="bgMusic" loop crossorigin="anonymous">
         <source src="music.mp3" type="audio/mpeg">
     </audio>
 
     <div class="card">
-        <div class="avatar">
-            <img src="image_0.png" alt="Yoones HTS Logo">
-        </div>
-
+        <div class="avatar"><img src="image_0.png" alt="Yoones HTS Logo"></div>
         <h1>Yoones HTS</h1>
         <p class="subtitle">به دنیای من خوش آمدید</p>
-
         <a href="https://t.me/yoones_hts_pv" target="_blank" class="social-link telegram">
-            <i class="fab fa-telegram-plane"></i>
-            <span>ارتباط در تلگرام</span>
-            <i class="fas fa-chevron-left" style="font-size: 0.8rem; opacity: 0.6;"></i>
+            <i class="fab fa-telegram-plane"></i><span>ارتباط در تلگرام</span><i class="fas fa-chevron-left" style="opacity: 0.6;"></i>
         </a>
-
         <a href="https://instagram.com/yoones.hts.official" target="_blank" class="social-link instagram">
-            <i class="fab fa-instagram"></i>
-            <span>اینستاگرام رسمی</span>
-            <i class="fas fa-chevron-left" style="font-size: 0.8rem; opacity: 0.6;"></i>
+            <i class="fab fa-instagram"></i><span>اینستاگرام رسمی</span><i class="fas fa-chevron-left" style="opacity: 0.6;"></i>
         </a>
-
-        <div class="footer">
-            &copy; 2024 Yoones HTS Official
-        </div>
+        <div class="footer">&copy; 2024 Yoones HTS Official</div>
     </div>
 
     <div class="music-btn" onclick="toggleMusic(event)">
@@ -282,42 +259,111 @@
     </div>
 
     <script>
-        var music = document.getElementById("bgMusic");
-        var icon = document.getElementById("musicIcon");
-        var label = document.getElementById("musicLabel");
-        var isPlaying = false;
-        var firstClick = true;
+        // --- متغیرهای موزیک پلیر ---
+        const music = document.getElementById("bgMusic");
+        const icon = document.getElementById("musicIcon");
+        const label = document.getElementById("musicLabel");
+        let isPlaying = false;
+        let firstClickDone = false;
 
+        // --- متغیرهای رقص نور (Visualizer) ---
+        let audioContext, analyser, dataArray, source;
+        let isAudioContextSetup = false;
+        const vizContainer = document.getElementById('visualizer-container');
+        const numberOfBars = 40; // تعداد میله‌های رقص نور
+
+        // ساختن میله‌های رقص نور در HTML
+        for (let i = 0; i < numberOfBars; i++) {
+            const bar = document.createElement('div');
+            bar.className = 'viz-bar';
+            vizContainer.appendChild(bar);
+        }
+        const bars = document.querySelectorAll('.viz-bar');
+
+        // --- توابع ---
+
+        // راه‌اندازی سیستم آنالیز صدا (باید بعد از کلیک کاربر اجرا شود)
+        function setupAudioContext() {
+            if (isAudioContextSetup) return;
+
+            audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            analyser = audioContext.createAnalyser();
+            source = audioContext.createMediaElementSource(music);
+            
+            source.connect(analyser);
+            analyser.connect(audioContext.destination);
+
+            analyser.fftSize = 256; // دقت آنالیز
+            const bufferLength = analyser.frequencyBinCount;
+            dataArray = new Uint8Array(bufferLength);
+
+            isAudioContextSetup = true;
+            animateVisualizer(); // شروع حلقه انیمیشن
+        }
+
+        // حلقه انیمیشن برای حرکت دادن میله‌ها
+        function animateVisualizer() {
+            requestAnimationFrame(animateVisualizer);
+
+            if (!isPlaying) {
+                // اگر موزیک قطع بود، میله‌ها کوتاه شوند
+                bars.forEach(bar => bar.style.height = '4px');
+                return;
+            }
+
+            analyser.getByteFrequencyData(dataArray);
+
+            for (let i = 0; i < numberOfBars; i++) {
+                // نگاشت داده‌های صوتی به تعداد میله‌ها
+                const dataIndex = Math.floor(i * (dataArray.length / numberOfBars));
+                const value = dataArray[dataIndex];
+                const barHeight = (value / 255) * 100; // تبدیل به درصد ارتفاع
+
+                // اعمال ارتفاع به میله (حداقل 4 پیکسل)
+                bars[i].style.height = Math.max(4, barHeight) + 'px';
+            }
+        }
+
+        // دکمه قطع و وصل موزیک
         function toggleMusic(event) {
             if(event) event.stopPropagation();
             if (isPlaying) {
-                music.pause();
-                icon.classList.remove("fa-pause");
-                icon.classList.add("fa-play");
-                icon.style.color = "#4ade80"; // سبز
-                label.innerText = "پخش موسیقی";
+                pauseTrack();
             } else {
-                music.play();
-                icon.classList.remove("fa-play");
-                icon.classList.add("fa-pause");
-                icon.style.color = "#f87171"; // قرمز
-                label.innerText = "توقف موسیقی";
+                playTrack();
             }
-            isPlaying = !isPlaying;
-            firstClick = false;
+            firstClickDone = true;
         }
 
-        function startMusicOnce() {
-            if (firstClick && !isPlaying) {
-                music.play().then(() => {
-                    isPlaying = true;
-                    icon.classList.remove("fa-play");
-                    icon.classList.add("fa-pause");
-                    icon.style.color = "#f87171";
-                    label.innerText = "توقف موسیقی";
-                    firstClick = false;
-                }).catch(error => { console.log("Autoplay blocked"); });
+        // تلاش برای پخش با اولین کلیک روی صفحه
+        function tryStartAudio() {
+            if (!firstClickDone && !isPlaying) {
+                playTrack();
+                firstClickDone = true;
             }
+        }
+
+        function playTrack() {
+            // برای رقص نور، AudioContext باید فعال باشد (ممکن است مرورگر آن را معلق کرده باشد)
+            if (audioContext && audioContext.state === 'suspended') {
+                audioContext.resume();
+            }
+            
+            music.play().then(() => {
+                setupAudioContext(); // راه‌اندازی ویژوالایزر بعد از شروع موفق
+                isPlaying = true;
+                icon.classList.replace("fa-play", "fa-pause");
+                icon.style.color = "#f87171";
+                label.innerText = "توقف موسیقی";
+            }).catch(e => console.log("Playback failed:", e));
+        }
+
+        function pauseTrack() {
+            music.pause();
+            isPlaying = false;
+            icon.classList.replace("fa-pause", "fa-play");
+            icon.style.color = "#4ade80";
+            label.innerText = "پخش موسیقی";
         }
     </script>
 
