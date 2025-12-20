@@ -27,7 +27,50 @@
             position: relative;
         }
 
-        /* اشکال متحرک در پس‌زمینه برای زیبایی بیشتر */
+        /* --- استایل نوار متحرک بالا --- */
+        .top-marquee-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .scrolling-text-container {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .scrolling-text {
+            display: inline-block;
+            padding-left: 100%;
+            animation: scroll-left 20s linear infinite;
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .scrolling-text i {
+            margin-left: 8px;
+            color: #0088cc;
+        }
+
+        @keyframes scroll-left {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* اشکال متحرک در پس‌زمینه */
         .background-shape {
             position: absolute;
             border-radius: 50%;
@@ -70,28 +113,29 @@
             transform: translateY(20px);
             opacity: 0;
             animation: slideUp 0.8s forwards ease-out;
+            margin-top: 40px;
         }
 
-        /* آواتار پروفایل با لوگوی شما */
+        /* آواتار پروفایل */
         .avatar {
             width: 120px;
             height: 120px;
             border-radius: 50%;
             border: 3px solid rgba(255, 255, 255, 0.3);
             margin: 0 auto 20px;
-            overflow: hidden; /* برای گرد کردن تصویر داخل */
+            overflow: hidden;
             box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
             transition: transform 0.3s, border-color 0.3s;
             display: flex;
             justify-content: center;
             align-items: center;
-            background-color: #fff; /* پس زمینه سفید برای لوگو */
+            background-color: #fff;
         }
 
         .avatar img {
             width: 100%;
             height: 100%;
-            object-fit: cover; /* تصویر رو کامل پر میکنه */
+            object-fit: cover;
         }
 
         .avatar:hover {
@@ -139,7 +183,6 @@
             font-weight: 500;
         }
 
-        /* رنگ‌بندی اختصاصی */
         .telegram {
             background: linear-gradient(90deg, rgba(0, 136, 204, 0.2), rgba(0, 136, 204, 0.4));
             box-shadow: 0 4px 15px rgba(0, 136, 204, 0.2);
@@ -162,11 +205,55 @@
             box-shadow: 0 8px 25px rgba(193, 53, 132, 0.5);
         }
 
-        /* کپی رایت */
         .footer {
             margin-top: 30px;
             font-size: 0.75rem;
             color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* --- دکمه شناور موزیک (اصلاح شده) --- */
+        .music-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            /* تغییر اندازه به حالت خودکار */
+            width: auto;
+            height: 50px;
+            padding: 0 20px;
+            
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            /* تغییر شکل به کپسولی */
+            border-radius: 50px;
+            
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px; /* فاصله بین آیکون و متن */
+            
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 100;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .music-btn i {
+            font-size: 1.1rem;
+            color: #fff;
+        }
+        
+        .music-text {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #fff;
         }
 
         /* انیمیشن‌ها */
@@ -176,25 +263,44 @@
         }
 
         @keyframes slideUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        /* ریسپانسیو */
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+        }
+        
         @media (max-width: 480px) {
-            .card {
-                width: 95%;
-                padding: 30px 20px;
-            }
+            .card { width: 95%; padding: 30px 20px; }
+            /* در موبایل کمی دکمه موزیک کوچک‌تر شود */
+            .music-btn { padding: 0 15px; height: 45px; } 
         }
     </style>
 </head>
-<body>
+<body onclick="startMusicOnce()">
+
+    <div class="top-marquee-bar">
+        <div class="scrolling-text-container">
+            <div class="scrolling-text">
+                <i class="fas fa-bullhorn"></i>
+                به سایت رسمی یونس HTS خوش آمدید. در اینجا شما به لینک های ارتباطی من دسترسی پیدا می کنید.
+            </div>
+        </div>
+    </div>
 
     <div class="background-shape shape-1"></div>
     <div class="background-shape shape-2"></div>
+
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="music-btn" onclick="toggleMusic(event)">
+        <i class="fas fa-play" id="musicIcon"></i>
+        <span class="music-text" id="musicLabel">پخش موسیقی</span>
+    </div>
 
     <div class="card">
         <div class="avatar">
@@ -220,6 +326,46 @@
             &copy; 2024 Yoones HTS Official
         </div>
     </div>
+
+    <script>
+        var music = document.getElementById("bgMusic");
+        var icon = document.getElementById("musicIcon");
+        var label = document.getElementById("musicLabel");
+        var isPlaying = false;
+        var firstClick = true;
+
+        function toggleMusic(event) {
+            if(event) event.stopPropagation();
+            if (isPlaying) {
+                music.pause();
+                icon.classList.remove("fa-pause");
+                icon.classList.add("fa-play");
+                label.innerText = "پخش موسیقی"; // تغییر متن
+                document.querySelector('.music-btn').style.animation = 'none';
+            } else {
+                music.play();
+                icon.classList.remove("fa-play");
+                icon.classList.add("fa-pause");
+                label.innerText = "توقف موسیقی"; // تغییر متن
+                document.querySelector('.music-btn').style.animation = 'pulse 2s infinite';
+            }
+            isPlaying = !isPlaying;
+            firstClick = false;
+        }
+
+        function startMusicOnce() {
+            if (firstClick && !isPlaying) {
+                music.play().then(() => {
+                    isPlaying = true;
+                    icon.classList.remove("fa-play");
+                    icon.classList.add("fa-pause");
+                    label.innerText = "توقف موسیقی";
+                    firstClick = false;
+                    document.querySelector('.music-btn').style.animation = 'pulse 2s infinite';
+                }).catch(error => { console.log("Autoplay blocked"); });
+            }
+        }
+    </script>
 
 </body>
 </html>
