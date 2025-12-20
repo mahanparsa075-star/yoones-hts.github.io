@@ -52,7 +52,7 @@
         .marquee-track {
             display: flex;
             width: max-content;
-            animation: scroll-infinite 30s linear infinite; /* سرعت ملایم‌تر */
+            animation: scroll-infinite 30s linear infinite;
         }
 
         .marquee-content {
@@ -84,7 +84,7 @@
             position: fixed;
             border-radius: 50%;
             filter: blur(90px);
-            z-index: -2; /* عقب‌تر رفتن برای دیده شدن ویژوالایزر */
+            z-index: -2;
             opacity: 0.5;
         }
 
@@ -118,7 +118,7 @@
             max-width: 380px;
             text-align: center;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-            z-index: 10; /* بالاتر از ویژوالایزر */
+            z-index: 10;
             animation: slideUp 0.8s forwards ease-out;
             margin: 20px auto;
             position: relative;
@@ -192,30 +192,29 @@
             bottom: 0;
             left: 0;
             width: 100%;
-            height: 120px; /* حداکثر ارتفاع میله‌ها */
+            height: 120px;
             display: flex;
             justify-content: center;
-            align-items: flex-end; /* رشد از پایین به بالا */
-            gap: 5px; /* فاصله بین میله‌ها */
-            z-index: 5; /* پشت دکمه موزیک اما جلوی پس زمینه */
-            pointer-events: none; /* کلیک‌ها را مسدود نکند */
+            align-items: flex-end;
+            gap: 5px;
+            z-index: 5;
+            pointer-events: none;
             padding: 0 10px;
             filter: drop-shadow(0 0 10px rgba(0, 136, 204, 0.6));
         }
 
         .viz-bar {
-            width: 8px; /* عرض میله‌ها */
-            background: linear-gradient(to top, #0088cc, #833ab4); /* رنگ گرادینت */
+            width: 8px;
+            background: linear-gradient(to top, #0088cc, #833ab4);
             border-radius: 5px 5px 0 0;
-            height: 4px; /* ارتفاع اولیه */
+            height: 4px;
             opacity: 0.8;
-            transition: height 0.08s ease-out; /* حرکت نرم */
+            transition: height 0.08s ease-out;
         }
 
-        /* مدیا کوئری و انیمیشن‌ها */
         @media (max-width: 480px) {
             .marquee-track { animation-duration: 20s; }
-            .viz-bar { width: 6px; gap: 3px; } /* باریک‌تر شدن در موبایل */
+            .viz-bar { width: 6px; gap: 3px; }
         }
         @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
         @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
@@ -244,12 +243,15 @@
         <div class="avatar"><img src="image_0.png" alt="Yoones HTS Logo"></div>
         <h1>Yoones HTS</h1>
         <p class="subtitle">به دنیای من خوش آمدید</p>
-        <a href="https://t.me/yoones_hts_pv" target="_blank" class="social-link telegram">
+        
+        <a href="https://t.me/y_htsbot" target="_blank" class="social-link telegram">
             <i class="fab fa-telegram-plane"></i><span>ارتباط در تلگرام</span><i class="fas fa-chevron-left" style="opacity: 0.6;"></i>
         </a>
+        
         <a href="https://instagram.com/yoones.hts.official" target="_blank" class="social-link instagram">
             <i class="fab fa-instagram"></i><span>اینستاگرام رسمی</span><i class="fas fa-chevron-left" style="opacity: 0.6;"></i>
         </a>
+        
         <div class="footer">&copy; 2024 Yoones HTS Official</div>
     </div>
 
@@ -259,20 +261,17 @@
     </div>
 
     <script>
-        // --- متغیرهای موزیک پلیر ---
         const music = document.getElementById("bgMusic");
         const icon = document.getElementById("musicIcon");
         const label = document.getElementById("musicLabel");
         let isPlaying = false;
         let firstClickDone = false;
 
-        // --- متغیرهای رقص نور (Visualizer) ---
         let audioContext, analyser, dataArray, source;
         let isAudioContextSetup = false;
         const vizContainer = document.getElementById('visualizer-container');
-        const numberOfBars = 40; // تعداد میله‌های رقص نور
+        const numberOfBars = 40;
 
-        // ساختن میله‌های رقص نور در HTML
         for (let i = 0; i < numberOfBars; i++) {
             const bar = document.createElement('div');
             bar.className = 'viz-bar';
@@ -280,51 +279,35 @@
         }
         const bars = document.querySelectorAll('.viz-bar');
 
-        // --- توابع ---
-
-        // راه‌اندازی سیستم آنالیز صدا (باید بعد از کلیک کاربر اجرا شود)
         function setupAudioContext() {
             if (isAudioContextSetup) return;
-
             audioContext = new (window.AudioContext || window.webkitAudioContext)();
             analyser = audioContext.createAnalyser();
             source = audioContext.createMediaElementSource(music);
-            
             source.connect(analyser);
             analyser.connect(audioContext.destination);
-
-            analyser.fftSize = 256; // دقت آنالیز
+            analyser.fftSize = 256;
             const bufferLength = analyser.frequencyBinCount;
             dataArray = new Uint8Array(bufferLength);
-
             isAudioContextSetup = true;
-            animateVisualizer(); // شروع حلقه انیمیشن
+            animateVisualizer();
         }
 
-        // حلقه انیمیشن برای حرکت دادن میله‌ها
         function animateVisualizer() {
             requestAnimationFrame(animateVisualizer);
-
             if (!isPlaying) {
-                // اگر موزیک قطع بود، میله‌ها کوتاه شوند
                 bars.forEach(bar => bar.style.height = '4px');
                 return;
             }
-
             analyser.getByteFrequencyData(dataArray);
-
             for (let i = 0; i < numberOfBars; i++) {
-                // نگاشت داده‌های صوتی به تعداد میله‌ها
                 const dataIndex = Math.floor(i * (dataArray.length / numberOfBars));
                 const value = dataArray[dataIndex];
-                const barHeight = (value / 255) * 100; // تبدیل به درصد ارتفاع
-
-                // اعمال ارتفاع به میله (حداقل 4 پیکسل)
+                const barHeight = (value / 255) * 100;
                 bars[i].style.height = Math.max(4, barHeight) + 'px';
             }
         }
 
-        // دکمه قطع و وصل موزیک
         function toggleMusic(event) {
             if(event) event.stopPropagation();
             if (isPlaying) {
@@ -335,7 +318,6 @@
             firstClickDone = true;
         }
 
-        // تلاش برای پخش با اولین کلیک روی صفحه
         function tryStartAudio() {
             if (!firstClickDone && !isPlaying) {
                 playTrack();
@@ -344,13 +326,11 @@
         }
 
         function playTrack() {
-            // برای رقص نور، AudioContext باید فعال باشد (ممکن است مرورگر آن را معلق کرده باشد)
             if (audioContext && audioContext.state === 'suspended') {
                 audioContext.resume();
             }
-            
             music.play().then(() => {
-                setupAudioContext(); // راه‌اندازی ویژوالایزر بعد از شروع موفق
+                setupAudioContext();
                 isPlaying = true;
                 icon.classList.replace("fa-play", "fa-pause");
                 icon.style.color = "#f87171";
